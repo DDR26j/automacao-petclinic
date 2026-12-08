@@ -22,7 +22,7 @@ jobs:
       - name: Instalar dependencias
         run: |
           python -m pip install --upgrade pip
-          pip install pytest requests coverage pytest-html
+          pip install pytest requests coverage pytest-html playwright
 
       - name: Executar testes unitarios e stubs com cobertura
         env:
