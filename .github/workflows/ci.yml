@@ -1,0 +1,32 @@
+name: CI - Testes Automatizados
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  testes-python:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Instalar dependencias
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest requests coverage pytest-html
+
+      - name: Executar testes unitarios e stubs com cobertura
+        env:
+          PYTHONPATH: .
+        run: |
+          coverage run --source=src -m pytest tests/unit -v
+          coverage report -m
